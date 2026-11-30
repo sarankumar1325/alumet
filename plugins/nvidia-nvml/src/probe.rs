@@ -479,6 +479,7 @@ impl<D: NvmlDevice> Source for FullSource<D> {
     fn reset(&mut self) -> anyhow::Result<()> {
         self.energy_counter.reset();
         self.last_poll_timestamp = None;
+        self.previous_gpm_sample = None;
         Ok(())
     }
 }
